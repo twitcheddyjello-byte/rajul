@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://bootswatch.com/4/journal/bootstrap.min.css" />
+
+    <title>Login</title>
+    <style>
+        /* Your custom CSS styles */
+        body {
+            background-color: rgb(255, 255, 255);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .custom-card {
+            width: 350px; /* Adjusted width */
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        .lead {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .lead a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .lead a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="row mt-5">
+        <div class="col-md-6">
+            <div class="card card-body custom-card">
+                <h1 class="text-center mb-3"><i class="fas fa-user-plus"></i> Login</h1>
+                <!-- Flash messages -->
+                <%- include('./partials/messages.ejs') %>
+                <form action="/users/login" method="POST">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="Enter Email or Phone Number" value="">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" class="form-control" placeholder="Enter Password" value="">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+                <p class="lead mt-4">
+                    Don't have an account? <a href="/users/register">Register</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.0/purify.min.js"></script>
+    <script>
+        // Sanitize user-generated content
+        document.addEventListener('DOMContentLoaded', function () {
+            const elementsToSanitize = document.querySelectorAll('input[type="email"], input[type="password"], p, a');
+            elementsToSanitize.forEach(element => {
+                if (element.value) {
+                    element.value = DOMPurify.sanitize(element.value);
+                }
+            });
+        });
+
+        // JavaScript to handle closing flash messages
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('close-btn')) {
+                event.target.parentElement.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
